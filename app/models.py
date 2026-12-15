@@ -1,9 +1,9 @@
 from sqlalchemy.orm import mapped_column, Mapped
 from sqlalchemy import String, DateTime, Integer, ForeignKey
 from datetime import datetime
-from app import db
+from app import db_umkm
 
-class Users(db.Model):
+class Users(db_umkm.Model):
     __tablename__ = "users"
     id : Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name : Mapped[str] = mapped_column(String(255), unique=True)
@@ -21,7 +21,7 @@ class Users(db.Model):
             }
 
 
-class Products(db.Model):
+class Products(db_umkm.Model):
     __tablename__ = "products"
     id : Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     product_name : Mapped[str] = mapped_column(String(255))
@@ -41,7 +41,7 @@ class Products(db.Model):
             "id_merchant" : self.id_merchant,
         }
 
-class Document(db.model):
+class Document(db_umkm.Model):
     __tablename__ = "document"
     id : Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     filename : Mapped[str] = mapped_column(String(255))

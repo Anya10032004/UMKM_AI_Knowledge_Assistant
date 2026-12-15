@@ -3,12 +3,12 @@ from flask_jwt_extended import create_access_token
 from werkzeug.security import check_password_hash, generate_password_hash
 from sqlalchemy.orm import Session
 from sqlalchemy import  select
-from app import db
+from app import db_umkm
 from app.models import Users
 
-auth_bp = Blueprint("auth", __name__)
+authen_bp = Blueprint("auth", __name__)
 
-@auth_bp.route("/register", methods=["POST"])
+@authen_bp.route("/register", methods=["POST"])
 def register():
     data = request.get_json()
     namee = data.get("name")
@@ -34,7 +34,7 @@ def register():
         ), 401
     
     # Acess the database
-    with Session(bind=db.engine) as session:
+    with Session(bind=db_umkm.engine) as session:
         # check if email already exists
         user = session.scalars(select(Users).where(Users.email == emaill)).first()
         if user:
@@ -46,7 +46,7 @@ def register():
 
 
 
-@auth_bp.route("/login", methods=["POST"])
+@authen_bp.route("/login", methods=["POST"])
 def login():
     data = request.get_json()
     emaill = data.get("email")
@@ -57,7 +57,7 @@ def login():
     
     
     # Acess the database
-    with Session(bind=db.engine) as session: # this code is to acesss session, session is for interacting with the database, 
+    with Session(bind=db_umkm.engine) as session: # this code is to acesss session, session is for interacting with the database, 
                                              # it will create a temporary session to interact with the database and close it after the interaction
         users = session.scalars(select(Users).where(Users.email == emaill)).first() # this code is to select a user from the database based on the email 
                                                                                                                        # and password provided, 

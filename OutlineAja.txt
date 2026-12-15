@@ -7,11 +7,11 @@ Data for RAG:
 - Docoments that can only upload by the admin
 
 TO DO List:
-1. Selasa(GAK WAHIB): 
-    - Tabble udah ada
-    - bisa register and login
-    - Admin bisa CRUD untuk product
+1. Selasa(GAK WAJIB): 
+    - Tabble udah ada OK
+    - bisa register and login OK
 2. Rabu
+    - Admin bisa CRUD untuk product
     - Admin bisa CRUD untuk document 
     - upload file(ke supabase)
 3. Kamis
