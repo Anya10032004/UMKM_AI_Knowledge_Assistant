@@ -17,8 +17,9 @@ class Users(db.Model):
             "name" : self.name,
             "password" : self.password,
             "email" : self.email,
-            "role" : self.role
-        }
+            "role" : self.role           
+            }
+
 
 class Products(db.Model):
     __tablename__ = "products"
@@ -27,8 +28,8 @@ class Products(db.Model):
     description : Mapped[str] = mapped_column(String(255))
     price : Mapped[int] = mapped_column(Integer)
     stock : Mapped[int] = mapped_column(Integer)
-    id_merchant : Mapped[int] = mapped_column(ForeignKey("merchants.id"))
-
+    admin_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    
 
     def info_products(self):
         return {
@@ -39,3 +40,15 @@ class Products(db.Model):
             "stock" : self.stock,
             "id_merchant" : self.id_merchant,
         }
+
+class Document(db.model):
+    __tablename__ = "document"
+    id : Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    filename : Mapped[str] = mapped_column(String(255))
+    file_type : Mapped[str] = mapped_column(String(255))
+    uploaded_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    
+    
+    
+    
+    
