@@ -4,8 +4,9 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from werkzeug.security import check_password_hash, generate_password_hash
 from sqlalchemy.orm import Session
 from sqlalchemy import  select, func
-from app import db_umkm
+from app.extensions import db_umkm
 from app.models import Users, Products
+
 
 product_bp = Blueprint("product", __name__)
 

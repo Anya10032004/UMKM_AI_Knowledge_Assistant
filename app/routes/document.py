@@ -10,16 +10,16 @@ from werkzeug.utils import secure_filename
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from app.models import db, Paper
-from app import UPLOAD_FOLDER
 from supabase import create_client
 from dotenv import  load_dotenv
 from io import BytesIO
+from app.extensions import db_umkm
+from app.models import Users, Document
 
 load_dotenv()
 SUPABASE_URL=os.getenv("SUPABASE_URL")
 SUPABASE_KEY=os.getenv("SUPABASE_KEY")
-SUPABASE_BUCKET="research-paper"
+SUPABASE_BUCKET="UMKM_chatbot"
 
 supabase = create_client(
     SUPABASE_URL,
@@ -27,16 +27,21 @@ supabase = create_client(
 )
 
 
-paper_bp = Blueprint("paper", __name__)
-@paper_bp.route("/papers", methods=["POST"])
+document_bp = Blueprint("document", __name__)
+@document_bp.route("/documents", methods=["POST"])
 @jwt_required()
-def create_paper():
-    current_user_id = get_jwt_identity()    
+def create_document():
+    current_user_id = get_jwt_identity() 
+    with Session(db_umkm.engine) as session_umkn:
+        check_admin = session_umkn.scalars(select(Users.role).where(Users.id == current_user_id)).first()
+        if check_admin != "admin":
+            return jsonify({
+                "status": 400,
+                "message": "You are not an Admin!!, only admin can add product"
+            }), 400   
     file = request.files.get("file")
     if not file or file.filename == "":
         return jsonify(error="file is required"), 400
-    if not file.filename.lower().endswith(".pdf"):
-        return jsonify(error="only PDF files are allowed"), 400
 
     # cek isi file benar-benar PDF (PDF selalu diawali "%PDF-")
     if file.read(5) != b"%PDF-":
@@ -44,10 +49,10 @@ def create_paper():
     file.seek(0)  # kembalikan posisi baca ke awal sebelum disimpan
 
     original = secure_filename(file.filename)       # bersihkan nama file berbahaya
-    stored = f"{uuid.uuid4().hex}.pdf"              # nama acak, anti bentrok
+    stored = f"{uuid.uuid4().hex}"              # nama acak, anti bentrok
 
     # Set the folder inside the supabase
-    file_path = f"users/{current_user_id}/{stored}"
+    file_path = f"documents/{stored}"
 
     ### Geting file content
     file_content = file.read()
@@ -56,25 +61,28 @@ def create_paper():
     supabase.storage.from_(SUPABASE_BUCKET).upload(
         path = file_path,
         file=file_content,
-        file_options={"content-type": "application/pdf"}
     )
 
-
-    with Session(bind=db.engine) as session_yeah:
-        paper = Paper(stored_title=stored, original_title=original, user_id = current_user_id)
-        session_yeah.add(paper)
+    with Session(bind=db_umkm.engine) as session_yeah:
+        doc= Document(stored_title=stored, 
+                      original_title=original, 
+                      user_id = current_user_id
+                      )
+        session_yeah.add(doc)
         session_yeah.commit()
         
-        return jsonify(
-            paper.paper_info() ), 201
+        return jsonify( {
+            "message": "file has been successfuly add to the database"
+            }
+            ), 201
 
 
-@paper_bp.route("/papers/<int:paper_id>/file", methods=["GET"])
+@document_bp.route("/documents/<int:doc_id>", methods=["GET"])
 @jwt_required()
-def download_file(paper_id):
+def download_file(doc_id):
     current_user_id = get_jwt_identity()
     with Session(bind=db.engine) as session:
-        paper = session.scalars(select(Paper).where(Paper.id == paper_id)).first()
+        paper = session.scalars(select(Paper).where(Paper.id == doc_id)).first()
         if not paper:
             return jsonify({
                 "status": 400,
@@ -92,7 +100,7 @@ def download_file(paper_id):
             )
 
 
-@paper_bp.route("/papers/<int:paper_id>/file", methods=["DELETE"])
+@document_bp.route("/papers/<int:paper_id>/file", methods=["DELETE"])
 @jwt_required()
 def delete_file(paper_id):
     current_user_id = get_jwt_identity()

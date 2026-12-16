@@ -14,10 +14,10 @@ def create_umkm_app(config_class = Config): # create_app() function is used to c
     # Now we initialize the router
     from app.routes.auth import authen_bp
     from app.routes.products import product_bp
-
+    from app.routes.document import document_bp
     app.register_blueprint(authen_bp, url_prefix="/umkm_api")
     app.register_blueprint(product_bp, url_prefix="/umkm_api")
-
+    app.register_blueprint(document_bp, url_prefix="/umkm_api")
     register_error_handlers(app)
 
 
