@@ -14,7 +14,7 @@ def register():
     namee = data.get("name")
     emaill = data.get("email")
     passwordd = data.get("password")
-    rolee = data.get("role").lower()
+    rolee = data.get("role").lower().strip()
     hash_password = generate_password_hash(passwordd)
     role_list = ["user", "admin"]
     if not namee or not emaill or not passwordd or not rolee:

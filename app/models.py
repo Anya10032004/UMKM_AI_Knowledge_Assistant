@@ -38,7 +38,6 @@ class Products(db_umkm.Model):
             "description" : self.description,
             "price" : self.price,
             "stock" : self.stock,
-            "id_merchant" : self.id_merchant,
         }
 
 class Document(db_umkm.Model):
@@ -47,6 +46,8 @@ class Document(db_umkm.Model):
     filename : Mapped[str] = mapped_column(String(255))
     file_type : Mapped[str] = mapped_column(String(255))
     uploaded_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+
     
     
     
