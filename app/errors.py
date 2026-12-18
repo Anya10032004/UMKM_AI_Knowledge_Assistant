@@ -17,6 +17,6 @@ def register_error_handlers(app):
     def handle_unexpected_error(error):
         app.logger.exception("Unexpected application error")
         return jsonify({
-            "message": "An unexpected server error occurred",
+            "message": error,
             "status": 500,
         }), 500

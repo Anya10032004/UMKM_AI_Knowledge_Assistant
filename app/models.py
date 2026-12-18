@@ -47,6 +47,9 @@ class Document(db_umkm.Model):
     file_type : Mapped[str] = mapped_column(String(255))
     uploaded_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
 
+    # new column
+    stored_name = db_umkm.Column(db_umkm.String(250))
+
 
     
     

@@ -1,6 +1,7 @@
 Ada 2 tabble:
   - User(ada 2 role, antara user dan admin)
   - product(id, product_name, desc, price, stock)
+  - 
 
 Data for RAG:
 - Product tabble
@@ -12,8 +13,8 @@ TO DO List:
     - bisa register and login OK
 2. Rabu
     - Admin bisa CRUD untuk product OK
-    - Admin bisa CRUD untuk document 
-    - upload file(ke supabase)
+    - Admin bisa CRUD untuk document(Tinggal read and delete) 
+    - upload file(ke supabase) OK
 3. Kamis
     - LLM 
     - Fokus ke RAG
