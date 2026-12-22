@@ -16,8 +16,8 @@ TO DO List:
     - Admin bisa CRUD untuk document(Tinggal read and delete) 
     - upload file(ke supabase) OK
 3. Kamis
-    - LLM 
+    - LLM OK
     - Fokus ke RAG
 4. Jummat
-    - LLM 
+    - LLM OK
     - Fokus ke RAG
