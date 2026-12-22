@@ -21,3 +21,6 @@ TO DO List:
 4. Jummat
     - LLM OK
     - Fokus ke RAG
+        - Pahami flow nya dulu yang ada di chatbox chatgpt "Menjelaskan Kode ChromaDB"
+          sefanyayoyo@gmail.com                                                                 
+        

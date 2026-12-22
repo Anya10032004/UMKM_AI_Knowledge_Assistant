@@ -13,9 +13,9 @@ def chat():
         return jsonify({"error": "Prompt is required"}), 400
 
     try:
-        # Get the business context from the files we uploaded
-        # context = get_business_context(prompt)
-        context = ""
+        # Get the business context from the files we uploaded(Retrival)
+        context = get_business_context(prompt)
+        # context = ""
 
         # get the history of the conversation if prompt_id is provided
         history = get_conversation_history(prompt_id) 
