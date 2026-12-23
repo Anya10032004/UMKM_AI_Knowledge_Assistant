@@ -18,16 +18,16 @@ from app.models import Users, Document
 
 
 
+
+
+# Getting the url, key, and bucket name of teh supabase
 load_dotenv()
 SUPABASE_URL=os.getenv("SUPABASE_URL")
 SUPABASE_KEY=os.getenv("SUPABASE_KEY")
-SUPABASE_BUCKET="UMKM_chatbot"
+SUPABASE_BUCKET=os.getenv("SUPABASE_BUCKET")
 
 
-print("Supabase url", SUPABASE_URL)
-print("Supabase key", SUPABASE_KEY)
-
-
+# To connect python with supabase
 supabase = create_client(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -87,6 +87,43 @@ def create_document():
             "message": "file has been successfuly add to the database"
             }
             ), 201
+
+@document_bp.route("/documents", methods=["GET"])
+@jwt_required()
+def read_document():
+    current_user_id = get_jwt_identity() 
+    with Session(db_umkm.engine) as session_umkn:
+        check_admin = session_umkn.scalars(select(Users.role).where(Users.id == current_user_id)).first()
+        if check_admin != "admin":
+            return jsonify({
+                "status": 400,
+                "message": "You are not an Admin!!, only admin can add product"
+            }), 400   
+        
+        files = session_umkn.scalars(select(Document)).all()
+
+        if not files:
+            return jsonify({
+                "message": "NO FILEE",
+                "status": 400
+            }), 400
+
+        return jsonify({
+            "Data": [
+                {
+                "document id": d.id,
+                "file name": d.filename,
+                "file type": d.file_type,
+                "id who upload": d.uploaded_id   
+                } 
+                for d in files
+               ],
+            "status": 200
+        }), 200
+
+
+
+ 
 @document_bp.route("/document/<int:paper_id>/file", methods=["GET"])
 @jwt_required()
 def download_file(paper_id):

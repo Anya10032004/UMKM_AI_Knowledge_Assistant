@@ -8,7 +8,7 @@ def register_error_handlers(app):
     @app.errorhandler(HTTPException)
     def handle_http_error(error):
         return jsonify({
-            "message": error.description,
+            "ERROR message": error.description,
             "tambahan": "ahhhhh",
             "status": error.code,
         }), error.code
@@ -17,6 +17,6 @@ def register_error_handlers(app):
     def handle_unexpected_error(error):
         app.logger.exception("Unexpected application error")
         return jsonify({
-            "message": error,
+            "ERRROR MESSAGE": str(error),
             "status": 500,
         }), 500
