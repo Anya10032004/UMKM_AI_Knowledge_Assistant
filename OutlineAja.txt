@@ -23,4 +23,6 @@ TO DO List:
     - Fokus ke RAG
         - Pahami flow nya dulu yang ada di chatbox chatgpt "Menjelaskan Kode ChromaDB"
           sefanyayoyo@gmail.com                                                                 
-        
+
+
+FIXXX: INI AKAN JADI PROYEK CAPSTONE KU AJA UGHHHH KARENA HARUS FOKUS KE RISET
